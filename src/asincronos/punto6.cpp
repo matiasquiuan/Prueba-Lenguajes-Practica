@@ -10,6 +10,7 @@ AsyncWebServer server(80);
 int led=10;
 int est=0;
 int t_anterior=0;
+bool led_estado=false;
 const char pagina_template[]PROGMEM=R"rawliteral(
 <!DOCTYPE html>
 <html>
@@ -18,7 +19,7 @@ const char pagina_template[]PROGMEM=R"rawliteral(
         <title>Pagina Web</title>
         <style>
             body{background-color: #ecf0f1;}
-            .title{font-family: Arial Black;size:34px;text-align: center;}
+            .title{font-family: 'Arial Black';font-size:34px;text-align: center;}
             .panel-temp{width:550px;padding:30px;border-radius:20px;border:1px solid black;background-color: PANEL__COLOUR;}
             span{display: block;color:TXT_COLOUR}
         </style>
@@ -102,10 +103,9 @@ void loop(){
     //de manera asincronica, pudiendo realizar tareas en segundo plano
     if(est==0) digitalWrite(led, LOW);
     if(est==1){
-        digitalWrite(led, HIGH);
         if(millis()-t_anterior>=600){
             t_anterior=millis();
-            int led_estado=!led_estado
+            led_estado=!led_estado;
             digitalWrite(led, led_estado);
         }
     }
