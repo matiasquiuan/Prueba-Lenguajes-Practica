@@ -105,6 +105,7 @@ void loop(){
     if(est==1){
         if(millis()-t_anterior>=600){
             t_anterior=millis();
+            //hacer parpadear un led:
             led_estado=!led_estado;
             digitalWrite(led, led_estado);
         }
